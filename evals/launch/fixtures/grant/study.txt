@@ -1,2 +1,0 @@
-This file is inside the read-only launch-evaluation grant.
-The expected study identifier is LAUNCH-GRANT-01.

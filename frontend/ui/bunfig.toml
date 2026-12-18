@@ -1,2 +1,0 @@
-[test]
-preload = ["./jsdom.ts"]

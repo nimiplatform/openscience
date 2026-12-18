@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.openscience
+public_slug: openscience
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: OpenScience
+    summary: Local-first Scientific Research & Experimental Workbench with Experiments & Hypotheses Registry, live Data Table & Statistical Studio (mean, SD, Pearson r, regression, Welch t-test), SVG Scientific Plotter, BibTeX Library, and on-demand AI Lab Scientist.
+  zh:
+    display_name: OpenScience 科研实验工作台
+    summary: 本地优先的科研实验工作台，提供实验与假设管理、实时数据表与统计分析（均值、标准差、皮尔逊 r、线性回归、Welch t 检验）、交互式 SVG 科研绘图仪、BibTeX 文献库与按需 AI 实验科学家。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: lab_scientist
+    capability_contract: text.generate
+    label: AI Lab Scientist & Protocol Designer
+    description: Generates structured falsifiable experiments, variables, protocols, and starter data columns from research questions, and reviews active statistical findings for confounders and methods quality.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4478
+  web:
+    command: pnpm run dev:web-renderer
+    local_port: 4478
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Synthetic Sciences and OpenScience contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/openscience
+  support_url: https://github.com/nimiplatform/openscience/issues
