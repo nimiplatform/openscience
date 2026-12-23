@@ -1,31 +1,22 @@
-# OpenScience (Nimi App Adaptation)
+# OpenScience (Nimi Native Desktop App)
 
-Local-first Scientific Research & Experimental Workbench adapted for Nimi (`managed-web` + `web`, `app_id: io.github.nimiplatform.openscience`).
+This repository packages the genuine upstream [OpenScience](https://github.com/synthetic-sciences/openscience) v2.0.156 research workbench (`@synsci/openscience`, Apache-2.0) as a desktop-only Nimi Native Electron App using `@nimiplatform/kit@0.27.0`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/sdk@0.27.1`, and `@nimiplatform/app-tools@0.18.1`.
 
-## Upstream Attribution
+## Architecture
 
-- **Upstream repository**: [synthetic-sciences/openscience](https://github.com/synthetic-sciences/openscience)
-- **Baseline commit**: `7980b33` (`test(desktop): avoid a secret-scanner false positive in web-policy (#1202)`)
-- **License**: Apache License 2.0 (see `LICENSE` and `NOTICE`)
+- **Embedded Upstream Engine**: Launches the official platform-specific `@synsci/openscience@2.0.156` native binary (`openscience serve --port <freePort> --format json`) with per-launch `OPENSCIENCE_AUTH_TOKEN`, isolated under Electron `userData` (`openscience-workspace/`, `openscience-data/`, `openscience-config/`, `openscience-xdg/`).
+- **Authenticated Loopback Proxy**: `src-electron/openscience-proxy.ts` enforces Host, Origin, `Sec-Fetch-Site`, and per-launch `x-nimi-openscience-proxy-auth` validation injected strictly by Electron main `webRequest.onBeforeSendHeaders`.
+- **Nimi AI Integration**:
+  - Kit's `registerNimiElectronAppBridge({ localAiBridge: { enabled: true } })` exposes a per-session loopback OpenAI-compatible endpoint wired to OpenScience's `provider.nimi` (`slot:lab_scientist`) via `PATCH /config` and revoked immediately on session invalidation.
+  - On-demand **AI Research Assistant** drawer backed by App Shell 0.28.0 (`snapshot.revoked`, `snapshot.view?.viewKey`, monotonic `accountEpoch`).
+- **Cross-App Integration (`integration.provide`)**: `src-electron/research-companion.ts` exposes `research.status`, `experiments.list`, `experiments.createRun`, and `experiments.logPoints` backed by the live OpenScience SQLite server.
 
-## Architecture & Features
-
-- **Experiments & Hypotheses Registry**: Multi-project research workspace with falsifiable hypotheses, independent/dependent/control variables, lifecycle status (`Planned | Running | Analyzed | Published`), interactive protocol checklists, and observations & findings persisted locally in `localStorage`.
-- **Data Table & Statistical Analysis Studio (`src/science/stats.ts`)**: Interactive editable dataset table with RFC-4180 CSV import/export, exact descriptive statistics (Mean, Median, Sample SD, SEM, quartiles), Pearson `r`, `R²`, OLS linear regression (slope, intercept, SE), and Welch's two-sample `t`-test (Welch-Satterthwaite `df`, exact regularized incomplete-beta two-tailed `p`-value, Cohen's `d`).
-- **Interactive SVG Scientific Plotter**: Live Scatter + OLS Regression Fit, Grouped Bar Chart with ±SEM/±SD error bars, and Distribution Histogram with `.svg` export.
-- **Literature & BibTeX Library (`src/science/bibtex.ts`)**: Reference manager with authentic `.bib` import/export, APA copy, tagging, and experiment linking.
-- **On-Demand AI Lab Scientist (`lab_scientist`)**: Non-intrusive Nimi v2 drawer with `<nimi-model-pill slot-id="lab_scientist">` mounted exclusively inside the drawer for **Research Question → Structured Experiment** generation and **Statistical Findings & Methods Review**.
-- **Cross-App Integration (`io.github.nimiplatform.openscience.experiments.v1`)**: Read-only `integration.provide` provider exposing `experiments.list` and `experiments.get_summary`.
-
-## Local Development
+## Development & Verification
 
 ```bash
 pnpm install
-pnpm run dev:web-renderer   # http://127.0.0.1:4478
 pnpm run typecheck
-pnpm run test
-pnpm run build
-pnpm run build:web
-pnpm run check
-pnpm run pack
+pnpm run test:app
+pnpm exec nimi-app check --production
+pnpm run build:electron:production
 ```

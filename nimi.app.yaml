@@ -2,52 +2,55 @@ schema_version: 2
 manifest_role: submitted-input
 profile: standalone
 app_id: io.github.nimiplatform.openscience
-public_slug: openscience
 carriers:
-  - managed-web
-  - web
-routing_mode: spa
+  - native
 surface_tone: auto
 access_mode: guest-preview
 locales:
   en:
     display_name: OpenScience
-    summary: Local-first Scientific Research & Experimental Workbench with Experiments & Hypotheses Registry, live Data Table & Statistical Studio (mean, SD, Pearson r, regression, Welch t-test), SVG Scientific Plotter, BibTeX Library, and on-demand AI Lab Scientist.
+    summary: Local-first scientific research workbench powered by the real embedded upstream OpenScience server, SolidJS workspace, SQLite experiment & artifact ledger, and Nimi AI loopback bridge & on-demand Research Assistant.
   zh:
     display_name: OpenScience 科研实验工作台
-    summary: 本地优先的科研实验工作台，提供实验与假设管理、实时数据表与统计分析（均值、标准差、皮尔逊 r、线性回归、Welch t 检验）、交互式 SVG 科研绘图仪、BibTeX 文献库与按需 AI 实验科学家。
+    summary: 本地优先的科研实验桌面工作台，完整内置原版 OpenScience 服务引擎、SolidJS 研究界面与 SQLite 实验/产物账本，支持 Nimi AI 本地回环桥接与按需 AI 科研助手。
 app_access:
   - runtime.consume
   - integration.provide
 ai_slots:
   - slot_id: lab_scientist
     capability_contract: text.generate
-    label: AI Lab Scientist & Protocol Designer
-    description: Generates structured falsifiable experiments, variables, protocols, and starter data columns from research questions, and reviews active statistical findings for confounders and methods quality.
+    label: AI Research Assistant
+    description: Grounded protocol drafting, experiment run review, and study synthesis backed by your local OpenScience workspace and loopback AI routing.
     required: true
-remote_access:
-  mode: direct
 storage_policy:
-  kind: nimi-mediated-default
-build:
-  output_dir: dist/renderer
-  build_command: pnpm run build
-  test_command: pnpm run test:app
-  targets:
-    desktop-universal:
-      payload_path: dist/renderer
-      runtime_entry: payload/index.html
-      build_command: pnpm run build
-    web:
-      payload_path: dist-web
-      runtime_entry: payload/index.html
-      build_command: pnpm run build:web
+  kind: app-owned-os-storage
+  os_storage_disclosure:
+    - path_pattern: Electron userData within the local OS user / Nimi host profile (openscience-workspace/)
+      purpose: Machine-local scientific project directories, starter workspace files, notebooks, data tables, and attachments managed by OpenScience (not isolated per Nimi account)
+      expected_size_band: A few KB to hundreds of MB depending on local datasets and experiment outputs
+    - path_pattern: Electron userData within the local OS user / Nimi host profile (openscience-data/)
+      purpose: Machine-local OpenScience SQLite databases for research sessions, tracked experiments, metrics series, provenance records, and artifact metadata (not isolated per Nimi account)
+      expected_size_band: 1 MB to tens of MB depending on experiment history
+    - path_pattern: Electron userData within the local OS user / Nimi host profile (openscience-config/ and openscience-xdg/)
+      purpose: Machine-local OpenScience configuration, caches, and state files isolated inside the Nimi host profile (not isolated per Nimi account)
+      expected_size_band: Under 20 MB
 local_development:
   electron:
     renderer_origin: http://127.0.0.1:4478
-  web:
-    command: pnpm run dev:web-renderer
-    local_port: 4478
+    host_source_directory: src-electron
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build:electron:production
+  test_command: pnpm run test:app
+  targets:
+    windows-x86_64:
+      payload_path: dist-electron-package/openscience-nimi-shell-win32-x64
+      runtime_entry: payload/openscience-nimi-shell.exe
+      build_command: pnpm run build:electron:production
+    macos-aarch64:
+      payload_path: dist-electron-package/openscience-nimi-shell-darwin-arm64
+      runtime_entry: payload/openscience-nimi-shell.app/Contents/MacOS/openscience-nimi-shell
+      build_command: pnpm run build:electron:production
 safety_profile:
   intended_audience: general
   content_descriptors: []
