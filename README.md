@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [synthetic-sciences/openscience](https://github.com/synthetic-sciences/openscience)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # OpenScience (Nimi Native Desktop App)
 
 This repository packages the genuine upstream [OpenScience](https://github.com/synthetic-sciences/openscience) v2.0.156 research workbench (`@synsci/openscience`, Apache-2.0) as a desktop-only Nimi Native Electron App using `@nimiplatform/kit@0.27.0`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/sdk@0.27.1`, and `@nimiplatform/app-tools@0.18.1`.

@@ -37,4 +37,4 @@ Signing out of Nimi or revoking a Nimi session immediately stops active AI strea
 
 ## Help & Attribution
 
-Adapted from [synthetic-sciences/openscience](https://github.com/synthetic-sciences/openscience) under the Apache-2.0 license. Report Nimi packaging or integration issues at [nimiplatform/openscience](https://github.com/nimiplatform/openscience/issues).
+Adapted from [synthetic-sciences/openscience](https://github.com/synthetic-sciences/openscience) under the Apache-2.0 license. Report Nimi packaging or integration issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
